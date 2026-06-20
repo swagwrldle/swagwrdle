@@ -7,9 +7,37 @@
    Lineage arrays are tuned so the "shared designer" yellow lights up across the
    real designer web (Dior↔Saint Laurent↔Raf↔Jil Sander, Hermès↔Margiela↔JPG…).
    ============================================================================= */
-(function () {
-  // origin presets
-  const JP={country:"Japan",sub_region:"East Asia",continent:"Asia"};
+
+export interface Origin {
+  country: string
+  sub_region: string
+  continent: string
+}
+
+export interface Motif {
+  shape: string
+  palette: string[]
+}
+
+export interface Brand {
+  id: string
+  brand_name: string
+  search_aliases: string[]
+  tier: number
+  founder_origin: Origin
+  year_founded: number
+  current_creative_director: string
+  creative_director_history: string[]
+  primary_aesthetic: string
+  secondary_aesthetics: string[]
+  emoji: string[]
+  manifesto: string[]
+  motif: Motif
+  collabs: string[]
+}
+
+// origin presets
+const JP: Origin = { country: "Japan", sub_region: "East Asia", continent: "Asia" }
   const KR={country:"South Korea",sub_region:"East Asia",continent:"Asia"};
   const CN={country:"China",sub_region:"East Asia",continent:"Asia"};
   const HK={country:"Hong Kong",sub_region:"East Asia",continent:"Asia"};
@@ -33,9 +61,9 @@
     sage:["#2E6B4B","#5a8a6a","#bcb6a8"], amber:["#B07D27","#caa86a","#1d1d1d"],
     blood:["#7A2E2E","#1d1d1d","#caa86a"], slate:["#2a2a2a","#5a5448","#bcb6a8"],
   };
-  const m=(shape,palette)=>({shape,palette});
+  const m=(shape:string,palette:string[]):Motif=>({shape,palette});
 
-  window.FASHIONDLE_CATALOG = [
+export const CATALOG: Brand[] = [
 
   /* ---------------- TIER 1 — global luxury ---------------- */
   {id:"balenciaga",brand_name:"Balenciaga",search_aliases:["BLCG","Bala"],tier:1,founder_origin:ES,year_founded:1917,
@@ -519,4 +547,3 @@
    primary_aesthetic:"Techwear",secondary_aesthetics:["Avant-Garde","Conceptual"],
    emoji:["🛰️","🔩","🌫️","⚙️"],manifesto:["Cyber-industrial techwear from mainland China.","Function-art garments for an imagined near-future."],motif:m("split",P.slate),collabs:[]},
   ];
-})();
